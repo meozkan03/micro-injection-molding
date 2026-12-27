@@ -1,0 +1,6 @@
+case,fill_time_ms,cooling_time_ms,result,filled_percent,gate_pressure_MPa,pressure_without_frozen_layer_MPa,wall_shear_rate_1_s
+A conventional,120.0,4028.3,fills,100,5.2,4.9,2316
+B1 same melt speed,12.0,40.3,fills,100,14.7,11.8,23158
+B2 same filling time,120.0,40.3,short shot,34,2.6,4.9,2316
+B3 as B2 with 85 C mold,120.0,128.0,fills,100,12.0,4.9,2316
+B4 thickness only x 0.25,30.0,251.8,fills,100,64.4,56.2,37053
