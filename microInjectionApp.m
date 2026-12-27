@@ -8,7 +8,6 @@ function microInjectionApp()
 %   Physics : cavityModel.m, gatePressure.m, slabTemperature.m, scaleCavity.m
 %   Data    : ppData.m (polypropylene, values from the lecture notes)
 
-findModelFiles();                    % the app also works when another folder is open in MATLAB
 base = ppData();
 A = []; B = [];                      % results of the two cavities
 playing = false;
@@ -120,7 +119,7 @@ recompute();
         switch name(1)
             case '1', ddRule.Value = 'melt speed';
             case '3', eTB.Value = 85;
-            case '4', ddShape.Value = 'h only';  ddRule.Value = 'flow rate';
+            case '4', ddShape.Value = 'h only';  ddRule.Value = 'flow rate';  eS.Value = 0.25;
         end
         recompute();
     end
@@ -320,19 +319,6 @@ recompute();
 end
 
 %% ---------------- local functions ----------------
-function findModelFiles()
-% Adds the folder of this app to the MATLAB path and checks that the model files are there.
-here = fileparts(mfilename('fullpath'));
-files = {'ppData.m', 'cavityModel.m', 'gatePressure.m', 'slabTemperature.m', 'scaleCavity.m'};
-for i = 1:numel(files)
-    if ~exist(fullfile(here, files{i}), 'file')
-        error(['The file %s is missing. If you opened the app inside a zip file, ' ...
-            'extract the whole folder first and run microInjectionApp.m from there.'], files{i});
-    end
-end
-addpath(here);
-end
-
 function place(h, r, c)
 h.Layout.Row = r;
 h.Layout.Column = c;
@@ -389,7 +375,6 @@ t = {
 '- Thin cavity (W much larger than h), melt enters along the whole width, constant flow rate, no slip.'
 '- Each place starts to cool when the front arrives. Hot melt that passes later does not warm it again, so the model freezes too early.'
 '- Melt is treated as solid when its mean temperature is 90 C. This is our assumption.'
-'- When the pressure limit is reached, the front stops. A real machine would slow down and push the melt a little further.'
 '- C = 0.5 is an example value from the lecture. It does not change with the mold temperature.'
 '- Viscosity does not change with temperature, and there is no shear heating. Above 10^4 1/s the power law is less certain.'
 '- Gate, runner, packing, crystallization and venting are not included.'
